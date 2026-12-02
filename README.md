@@ -2,7 +2,7 @@
 
 Projeto final da disciplina de Criptografia Aplicada.
 
-**Aluno:** Lucas (preencher o nome completo) — matrícula 20232002800446
+**Aluno:** Lucca Stuart Medeiros Sabino — matrícula 20232002800446
 
 Mensageiro para a Rede Cerrado Saúde trocar laudos entre clínicas. O servidor é tratado como
 **não confiável**: ele guarda e entrega as mensagens, mas não consegue lê-las nem forjá-las.
