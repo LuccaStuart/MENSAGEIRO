@@ -7,6 +7,22 @@ Projeto final da disciplina de Criptografia Aplicada.
 Mensageiro para a Rede Cerrado Saúde trocar laudos entre clínicas. O servidor é tratado como
 **não confiável**: ele guarda e entrega as mensagens, mas não consegue lê-las nem forjá-las.
 
+## Início rápido
+
+Requisitos: [Docker](https://docs.docker.com/get-docker/) com Docker Compose v2 e Git
+(no Windows, o Git Bash, que vem com o Git, executa o `testar.sh`).
+
+```bash
+git clone https://github.com/LuccaStuart/MENSAGEIRO.git
+cd MENSAGEIRO
+docker compose up -d --build
+./testar.sh        # no PowerShell: & "C:\Program Files\Git\bin\bash.exe" testar.sh
+```
+
+O `testar.sh` cria o `.env` a partir do `.env.exemplo` (se ainda não existir), recria a AC do zero,
+registra Alice, Bruno e Eva, troca mensagens, executa os dez ataques e termina com
+`37 de 37 testes aprovados.` Para usar o sistema passo a passo, veja [Como subir o sistema](#como-subir-o-sistema).
+
 ## Sumário
 
 1. [Arquitetura](#arquitetura)
