@@ -1,0 +1,6 @@
+.env
+volumes/
+*.key
+*.p12
+__pycache__/
+testar.log

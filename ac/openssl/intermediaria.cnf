@@ -1,0 +1,46 @@
+[ ca ]
+default_ca = CA_inter
+
+[ CA_inter ]
+dir              = /dados/intermediaria
+database         = $dir/index.txt
+new_certs_dir    = $dir/newcerts
+serial           = $dir/serial
+crlnumber        = $dir/crlnumber
+private_key      = $dir/private/intermediaria.key
+certificate      = $dir/certs/intermediaria.pem
+default_md       = sha256
+default_days     = 90
+default_crl_days = 30
+policy           = policy_any
+copy_extensions  = none
+unique_subject   = no
+
+[ policy_any ]
+countryName      = optional
+organizationName = optional
+commonName       = supplied
+
+[ req ]
+distinguished_name = dn
+prompt             = no
+default_md         = sha256
+
+[ dn ]
+CN = placeholder
+
+[ ext_servidor ]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+subjectAltName         = $ENV::SAN
+
+[ ext_usuario ]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = clientAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+subjectAltName         = $ENV::SAN
